@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070A0F">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>បញ្ជីត្រួតពិនិត្យ ៣ ប្រយោគ ការពារម្ចាស់ផ្ទះ — @MakVivotanak</title>
+  <meta name="description" content="ប្រយោគយោង ៣ ដែលអាចចម្លងប្រើក្នុងកិច្ចសន្យា និងឯកសារជួលផ្ទះបានភ្លាមៗ • @MakVivotanak">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg-0:#070A0F; --glass:rgba(20,27,39,0.78); --gold:#E6C37A; --gold-bright:#F7DFA8; --gold-border:rgba(230,195,122,0.48); --mint-bright:#6EE7B7; --border:rgba(255,255,255,0.11); --specular:rgba(255,255,255,0.16); --text-primary:#F7F5F0; --text-secondary:#B9C1CE; --text-muted:#7B8597; --ease-out:cubic-bezier(0.23,1,0.32,1); }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html, body { min-height:100%; background:var(--bg-0); color:var(--text-primary); font-family:'Kantumruy Pro','Inter',-apple-system,BlinkMacSystemFont,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    body { display:flex; justify-content:center; padding:max(28px,env(safe-area-inset-top)+18px) 16px max(48px,env(safe-area-inset-bottom)+28px); background-image:radial-gradient(ellipse 90% 38% at 50% -6%,rgba(230,195,122,0.22),transparent 64%),radial-gradient(ellipse 58% 34% at 92% 28%,rgba(52,211,153,0.14),transparent 68%),linear-gradient(180deg,#0B1018 0%,#070A0F 55%,#05070B 100%); }
+    .wrap { width:100%; max-width:440px; display:flex; flex-direction:column; gap:14px; }
+    .top-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .back-link { display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; text-decoration:none; color:var(--gold-bright); font-size:12.5px; font-weight:600; background:rgba(230,195,122,0.10); border:1px solid rgba(230,195,122,0.30); }
+    .ep-tag { font-family:'Inter',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.05em; color:var(--mint-bright); padding:5px 10px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.34); }
+    .hero-card { padding:20px 18px; border-radius:22px; background:var(--glass); border:1px solid var(--gold-border); box-shadow:0 14px 36px rgba(0,0,0,0.45),inset 0 1px 0 rgba(247,223,168,0.28); }
+    .eyebrow { font-size:12px; font-weight:600; color:var(--gold-bright); margin-bottom:6px; }
+    h1 { font-size:21px; font-weight:700; line-height:1.45; color:var(--text-primary); margin-bottom:6px; }
+    .subtitle { font-size:13.5px; line-height:1.6; color:var(--text-secondary); margin-bottom:16px; }
+    .action-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:12px; border-radius:14px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; border:1px solid transparent; transition:transform 140ms var(--ease-out); }
+    .btn:active { transform:scale(0.97); }
+    .btn-gold { color:#090C11; background:linear-gradient(135deg,#F7DFA8,#D3A456); box-shadow:0 8px 20px rgba(230,195,122,0.22); }
+    .btn-mint { color:var(--mint-bright); background:rgba(16,185,129,0.16); border-color:rgba(52,211,153,0.42); }
+    .sentence-card { padding:16px; border-radius:20px; background:var(--glass); border:1px solid var(--border); box-shadow:0 10px 26px rgba(0,0,0,0.34),inset 0 1px 0 var(--specular); display:flex; flex-direction:column; gap:10px; }
+    .card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .card-title-wrap { display:flex; align-items:center; gap:9px; min-width:0; }
+    .num { width:28px; height:28px; border-radius:9px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#090C11; background:linear-gradient(135deg,#F7DFA8,#D3A456); }
+    .num--2 { background:linear-gradient(135deg,#93C5FD,#3B82F6); color:#06101E; }
+    .num--3 { background:linear-gradient(135deg,#6EE7B7,#10B981); color:#051611; }
+    .card-label { font-size:14.5px; font-weight:700; color:var(--text-primary); line-height:1.35; }
+    .copy-btn { flex-shrink:0; padding:6px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.07); color:var(--text-primary); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+    .copy-btn.copied { background:rgba(16,185,129,0.22); border-color:rgba(52,211,153,0.55); color:var(--mint-bright); }
+    .quote-box { padding:13px 14px; border-radius:14px; background:rgba(7,10,15,0.55); border:1px dashed rgba(230,195,122,0.30); font-size:14px; line-height:1.75; color:#F2EFE8; user-select:all; }
+    .preview-card { padding:14px; border-radius:20px; background:var(--glass); border:1px solid var(--border); display:flex; flex-direction:column; gap:10px; }
+    .preview-title { font-size:13px; font-weight:600; color:var(--text-secondary); }
+    .preview-img { width:100%; height:auto; border-radius:14px; display:block; border:1px solid rgba(255,255,255,0.10); }
+    .disclaimer { padding:12px 14px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); font-size:12px; line-height:1.65; color:var(--text-muted); text-align:center; }
+    .footer { text-align:center; font-family:'Inter',sans-serif; font-size:11.5px; color:var(--text-muted); margin-top:4px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="top-bar" aria-label="Navigation">
+      <a class="back-link" href="../index.html">← @MakVivotanak</a>
+      <span class="ep-tag">MV-039 • FREE</span>
+    </nav>
+    <header class="hero-card">
+      <p class="eyebrow">ឯកសារយោងសម្រាប់ម្ចាស់ផ្ទះជួល • ៣ នាទី</p>
+      <h1>បញ្ជីត្រួតពិនិត្យ ៣ ប្រយោគ ការពារម្ចាស់ផ្ទះ</h1>
+      <p class="subtitle">ប្រយោគយោង ៣ ដែលអាចចម្លងប្រើក្នុងកិច្ចសន្យា និងឯកសារជួលផ្ទះបានភ្លាមៗ ដោយមិនចាំបាច់រង់ចាំសារឆ្លើយតប។</p>
+      <div class="action-row">
+        <button type="button" class="btn btn-gold" id="copyAllBtn">ចម្លងទាំង ៣ ប្រយោគ</button>
+        <a class="btn btn-mint" href="../assets/MV-039_Landlord_3Sentence_Checklist_MakVivotanak.jpg" download="MV-039_Landlord_3Sentence_Checklist_MakVivotanak.jpg">ទាញយក JPG</a>
+      </div>
+    </header>
+    <article class="sentence-card">
+      <div class="card-head"><div class="card-title-wrap"><span class="num">១</span><h2 class="card-label">ប្រយោគទី ១ • កិច្ចសន្យាជួល</h2></div><button type="button" class="copy-btn" data-copy="s1">ចម្លង</button></div>
+      <p class="quote-box" id="s1">«អ្នកជួលធានាប្រើប្រាស់ទីតាំងនេះសម្រាប់តែគោលបំណងស្របច្បាប់ប៉ុណ្ណោះ និងមិនត្រូវជួលបន្ត ឬផ្ទេរសិទ្ធិស្នាក់នៅឱ្យភាគីទីបីដោយគ្មានការយល់ព្រមជាលាយលក្ខណ៍អក្សរពីម្ចាស់ផ្ទះឡើយ។»</p>
+    </article>
+    <article class="sentence-card">
+      <div class="card-head"><div class="card-title-wrap"><span class="num num--2">២</span><h2 class="card-label">ប្រយោគទី ២ • ឯកសារមុនប្រគល់សោ</h2></div><button type="button" class="copy-btn" data-copy="s2">ចម្លង</button></div>
+      <p class="quote-box" id="s2">«មុនពេលប្រគល់សោ អ្នកជួលត្រូវផ្តល់ច្បាប់ចម្លងលិខិតឆ្លងដែន និងទិដ្ឋាការដែលមានសុពលភាព ព្រមទាំងលេខទូរស័ព្ទទំនាក់ទំនងច្បាស់លាស់សម្រាប់រក្សាទុកក្នុងសំណុំឯកសារម្ចាស់ផ្ទះ។»</p>
+    </article>
+    <article class="sentence-card">
+      <div class="card-head"><div class="card-title-wrap"><span class="num num--3">៣</span><h2 class="card-label">ប្រយោគទី ៣ • កាតព្វកិច្ច FPCS ២៤ ម៉ោង</h2></div><button type="button" class="copy-btn" data-copy="s3">ចម្លង</button></div>
+      <p class="quote-box" id="s3">«រាល់ពេលមានអ្នកជួលបរទេសចូលស្នាក់នៅ ភាគីទាំងពីរយល់ព្រមសហការចុះបញ្ជីក្នុងប្រព័ន្ធ FPCS ក្នុងរយៈពេល ២៤ ម៉ោង ហើយម្ចាស់ផ្ទះរក្សាទុកបង្កាន់ដៃចុះបញ្ជីជាភស្តុតាង។»</p>
+    </article>
+    <section class="preview-card" aria-label="Mobile Image Card">
+      <p class="preview-title">រូបភាពសម្រាប់រក្សាទុកលើទូរស័ព្ទ (ចុចឱ្យជាប់ ឬចុច «ទាញយក JPG» ខាងលើ)</p>
+      <img class="preview-img" src="../assets/MV-039_Landlord_3Sentence_Checklist_MakVivotanak.jpg" alt="បញ្ជីត្រួតពិនិត្យ ៣ ប្រយោគ ការពារម្ចាស់ផ្ទះ @MakVivotanak" loading="lazy">
+    </section>
+    <p class="disclaimer">ចំណាំ៖ ប្រយោគទាំង ៣ ខាងលើជាព័ត៌មានយោងទូទៅសម្រាប់បង្ការហានិភ័យ មិនមែនជាការប្រឹក្សាផ្លូវច្បាប់ផ្លូវការឡើយ។</p>
+    <footer class="footer">© 2026 Vivotanak Mak (@MakVivotanak) · Phnom Penh, Cambodia</footer>
+  </main>
+  <script>
+    (function(){function c(t,b,d){var ok=function(){b.textContent='បានចម្លង ✓';b.classList.add('copied');setTimeout(function(){b.textContent=d;b.classList.remove('copied');},1800);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){fb(t,ok);});}else{fb(t,ok);}}function fb(t,cb){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);cb();}var bs=document.querySelectorAll('[data-copy]');for(var i=0;i<bs.length;i++){(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-copy'));if(el)c(el.textContent.trim(),b,'ចម្លង');});})(bs[i]);}var ab=document.getElementById('copyAllBtn');if(ab){ab.addEventListener('click',function(){var s1=document.getElementById('s1').textContent.trim(),s2=document.getElementById('s2').textContent.trim(),s3=document.getElementById('s3').textContent.trim();c('បញ្ជីត្រួតពិនិត្យ ៣ ប្រយោគ ការពារម្ចាស់ផ្ទះ (@MakVivotanak)\n\n១. កិច្ចសន្យាជួល\n'+s1+'\n\n២. ឯកសារមុនប្រគល់សោ\n'+s2+'\n\n៣. កាតព្វកិច្ច FPCS ២៤ ម៉ោង\n'+s3+'\n\nចំណាំ៖ ប្រយោគទាំង ៣ ខាងលើជាព័ត៌មានយោងទូទៅសម្រាប់បង្ការហានិភ័យ មិនមែនជាការប្រឹក្សាផ្លូវច្បាប់ផ្លូវការឡើយ។',ab,'ចម្លងទាំង ៣ ប្រយោគ');});}})();
+  </script>
+</body>
+</html>
