@@ -80,6 +80,7 @@
     .card--tile { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 15px; min-height: 132px; justify-content: space-between; }
     .card:nth-child(1) { animation-delay: 50ms; }
     .card:nth-child(2) { animation-delay: 100ms; }
+    .card--checklist { background: linear-gradient(135deg, rgba(52, 211, 153, 0.18) 0%, rgba(20, 29, 43, 0.90) 58%, rgba(230, 195, 122, 0.14) 100%); border-color: rgba(52, 211, 153, 0.42); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.44), 0 0 20px rgba(52, 211, 153, 0.10), inset 0 1px 0 rgba(167, 243, 208, 0.24); }
     .card--primary {
       background: linear-gradient(135deg, rgba(230, 195, 122, 0.22) 0%, rgba(22, 31, 46, 0.90) 58%, rgba(24, 119, 242, 0.16) 100%);
       border-color: var(--gold-border);
@@ -96,10 +97,12 @@
     .card:active { transform: scale(0.97); }
     @media (hover: hover) and (pointer: fine) {
       .card:hover { background-color: var(--glass-strong); border-color: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
+      .card--checklist:hover { border-color: rgba(52, 211, 153, 0.72); }
       .card--primary:hover { border-color: rgba(247, 223, 168, 0.82); }
     }
     .tile-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
     .icon-box { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.12); }
+    .icon-cl { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.46); }
     .icon-fb { background: rgba(24, 119, 242, 0.22); border-color: rgba(94, 164, 255, 0.42); }
     .icon-yt { background: rgba(255, 0, 51, 0.20); border-color: rgba(255, 93, 110, 0.40); }
     .icon-tt { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.22); }
@@ -109,6 +112,7 @@
     .card-top { display: flex; align-items: center; gap: 8px; }
     .card-title { font-family: 'Inter', 'Kantumruy Pro', sans-serif; font-size: 15.5px; font-weight: 700; color: var(--text-primary); line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap; }
     .badge { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #090C11; background: linear-gradient(135deg, #F7DFA8, #D3A456); padding: 2.5px 8px; border-radius: 999px; line-height: 1.25; flex-shrink: 0; }
+    .badge--mint { background: linear-gradient(135deg, #6EE7B7, #10B981); }
     .card-sub { font-size: 12.5px; font-weight: 400; color: var(--text-secondary); line-height: 1.38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tile-handle { font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
     .arrow { width: 18px; height: 18px; flex-shrink: 0; display: block; }
@@ -153,6 +157,19 @@
       </div>
     </header>
     <section class="bento" aria-label="Official Social Channels">
+      <a class="card card--full card--checklist" href="checklists/landlord-3-sentences.html">
+        <span class="icon-box icon-cl" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </span>
+        <span class="card-body">
+          <span class="card-top">
+            <span class="card-title">បញ្ជីត្រួតពិនិត្យឥតគិតថ្លៃ</span>
+            <span class="badge badge--mint">FREE</span>
+          </span>
+          <span class="card-sub">៣ ប្រយោគការពារម្ចាស់ផ្ទះជួល • ចម្លង &amp; រក្សាទុក JPG</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
       <a class="card card--full card--primary" href="https://www.facebook.com/786959841168251" target="_blank" rel="noopener noreferrer external">
         <span class="icon-box icon-fb" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path fill="#66ACFF" d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25V9.6H7.4v3.2h2.78V21h3.32z"/></svg>
