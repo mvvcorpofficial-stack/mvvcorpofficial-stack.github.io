@@ -1,0 +1,131 @@
+name: Link Hub Staleness Guard
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - index.html
+      - .github/workflows/link-hub-guard.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check-link-hub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Link Hub staleness checks
+        run: |
+          python3 - <<'EOF'
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+          from datetime import datetime
+          from html.parser import HTMLParser
+          from urllib.parse import urlparse
+
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+
+          errors = []
+
+          # 1. Check for forbidden stale strings
+          forbidden_strings = [
+              "checklists/",
+              "បញ្ជីត្រួតពិនិត្យឥតគិតថ្លៃ",
+          ]
+          for s in forbidden_strings:
+              if s in html:
+                  errors.append(f"Forbidden stale string found in index.html: {s}")
+
+          # 2. Check footer copyright year against current UTC year
+          current_year = datetime.utcnow().year
+          footer_match = re.search(r"<footer[^>]*>(.*?)</footer>", html, re.IGNORECASE | re.DOTALL)
+          if not footer_match:
+              errors.append("No <footer> element found in index.html.")
+          else:
+              year_match = re.search(r"(?:©|&copy;)\s*(\d{4})", footer_match.group(1))
+              if not year_match:
+                  errors.append("No copyright year found in <footer> of index.html.")
+              else:
+                  footer_year = int(year_match.group(1))
+                  if footer_year < current_year:
+                      errors.append(
+                          f"Footer copyright year ({footer_year}) is less than current UTC year ({current_year})."
+                      )
+                  else:
+                      print(f"OK: Footer copyright year {footer_year} >= {current_year}")
+
+          # 3. Check all https:// href URLs
+          class HrefParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls = []
+
+              def handle_starttag(self, tag, attrs):
+                  for k, v in attrs:
+                      if k.lower() == "href" and v and v.startswith("https://"):
+                          self.urls.append(v)
+
+          parser = HrefParser()
+          parser.feed(html)
+          seen = set()
+          urls = [u for u in parser.urls if not (u in seen or seen.add(u))]
+
+          user_agent = (
+              "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          )
+          bot_block_domains = ("facebook.com", "linkedin.com", "tiktok.com")
+
+          for url in urls:
+              host = (urlparse(url).hostname or "").lower()
+              is_social_bot_host = any(
+                  host == d or host.endswith("." + d) for d in bot_block_domains
+              )
+              req = urllib.request.Request(url, headers={"User-Agent": user_agent}, method="HEAD")
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      print(f"OK [{resp.status}]: {url}")
+              except urllib.error.HTTPError as e:
+                  code = e.code
+                  if code in (405, 403, 999):
+                      req_get = urllib.request.Request(url, headers={"User-Agent": user_agent}, method="GET")
+                      try:
+                          with urllib.request.urlopen(req_get, timeout=15) as resp:
+                              print(f"OK [{resp.status}]: {url}")
+                      except urllib.error.HTTPError as e2:
+                          c2 = e2.code
+                          if c2 in (404, 410):
+                              errors.append(f"HTTP {c2}: {url}")
+                          elif is_social_bot_host and c2 in (403, 999):
+                              print(f"::warning::Bot-block HTTP {c2} on {url}")
+                          else:
+                              print(f"::warning::HTTP {c2} on {url}")
+                      except Exception as ex2:
+                          print(f"::warning::Request error on {url}: {ex2}")
+                  elif code in (404, 410):
+                      errors.append(f"HTTP {code}: {url}")
+                  elif is_social_bot_host and code in (403, 999):
+                      print(f"::warning::Bot-block HTTP {code} on {url}")
+                  else:
+                      print(f"::warning::HTTP {code} on {url}")
+              except Exception as ex:
+                  print(f"::warning::Request error on {url}: {ex}")
+
+          if errors:
+              print("\nLink Hub Staleness Guard FAILED:")
+              for err in errors:
+                  print(f"::error::{err}")
+              sys.exit(1)
+
+          print("\nLink Hub Staleness Guard passed.")
+          EOF
