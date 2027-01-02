@@ -71,6 +71,7 @@ jobs:
                   self.urls = []
 
               def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "link" and any(k.lower() == "rel" and v and set(v.lower().split()) & {"preconnect", "dns-prefetch"} for k, v in attrs): return
                   for k, v in attrs:
                       if k.lower() == "href" and v and v.startswith("https://"):
                           self.urls.append(v)
